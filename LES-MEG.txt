@@ -1,0 +1,22 @@
+MISE • DIN PRIVATE KOKEBOK
+
+INSTALLASJON PÅ IPHONE
+1. Pakk ut ZIP-filen i Filer. Opprett et GitHub-repository (f.eks. mise).
+2. Last opp index.html, app.js, style.css, manifest.webmanifest, sw.js og begge PNG-ikonene direkte i roten av repositoryet (ikke inne i en ekstra mappe).
+3. GitHub: Settings > Pages > Deploy from a branch > main / (root). Åpne adressen som GitHub viser etter publisering.
+4. Åpne siden i Safari > Del > Legg til på Hjem-skjerm.
+
+GRUNNFUNKSJONER
+Kokebok, mapper, søk, oppskriftsredigering, verksted, automatisk lokal lagring og eksport/import av JSON fungerer uten AI. Etter første fullstendige nettilgang kan appskallet brukes offline. Oppskrifter og prosjekter lagres bare i nettleseren på denne enheten. Ikke slett nettstedsdata uten sikkerhetskopi. Ingen synkronisering mellom enheter i denne versjonen. Bilder brukes som importkilde og lagres ikke i oppskriftsbiblioteket. Nettsidelenker lagres som kilde, men nettsider hentes ikke automatisk.
+
+AI UTEN SERVER (MANUELT)
+Velg Legg til > Kopier ChatGPT-forespørsel. Åpne ChatGPT, lim inn forespørselen og legg ved oppskriftsbildene der. Kopier JSON-svaret tilbake til Lim inn AI-resultat. Kontroller og lagre. AI-brainstorming kan også gjøres ved å kopiere forespørselen og lime inn svaret i idénotatene.
+
+AUTOMATISK AI (ENGANGSOPPSETT)
+GitHub Pages kan ikke oppbevare hemmelige API-nøkler. En separat server er nødvendig. Eksempelet backend/worker.js er laget for Cloudflare Workers.
+1. Opprett en konto på Cloudflare og en Worker i Workers & Pages. Åpne kodeeditoren, erstatt eksempelkoden med hele backend/worker.js, og deploy.
+2. Sett hemmelighetene OPENAI_API_KEY (din OpenAI API-nøkkel fra platform.openai.com) og MISE_TOKEN (en egen lang, tilfeldig privat tilgangskode). Sett vanlig variabel ALLOWED_ORIGIN til opprinnelsen til GitHub Pages, f.eks. https://brukernavn.github.io (uten /mise/ eller skråstrek på slutten). Valgfritt OPENAI_MODEL; standard gpt-4.1-mini. Modellen må støtte bildeinput og strukturerte svar.
+3. Deploy endringene. I appens innstillinger, skriv inn Workerens HTTPS-adresse og MISE_TOKEN (ikke OpenAI-nøkkelen). Lagre.
+4. Test med et bilde. AI leser det og foreslår mappe. Kontroller mengder, temperaturer og mangler før lagring.
+API-bruk kan koste penger uavhengig av ChatGPT-abonnementet. Sett bruksgrenser/varsler der det er tilgjengelig. Ikke del tilgangskoden. Worker har opprinnelsessjekk, tilgangskode og størrelsesgrense, men ikke full rate limiting eller flerbrukerautentisering. For personlig bruk, ikke en offentlig AI-tjeneste. Bilder og tekst som du sender til AI behandles av den eksterne tjenesten. Ingen live API-test er gjort uten dine nøkler. 
+Dokumentasjon: https://developers.openai.com/api/docs/guides/images-vision og https://developers.openai.com/api/docs/guides/structured-outputs

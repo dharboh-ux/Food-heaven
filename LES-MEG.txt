@@ -1,22 +1,12 @@
-MISE • DIN PRIVATE KOKEBOK
+FOOD HEAVEN 4.0 – konto og skylagring
 
-INSTALLASJON PÅ IPHONE
-1. Pakk ut ZIP-filen i Filer. Opprett et GitHub-repository (f.eks. mise).
-2. Last opp index.html, app.js, style.css, manifest.webmanifest, sw.js og begge PNG-ikonene direkte i roten av repositoryet (ikke inne i en ekstra mappe).
-3. GitHub: Settings > Pages > Deploy from a branch > main / (root). Åpne adressen som GitHub viser etter publisering.
-4. Åpne siden i Safari > Del > Legg til på Hjem-skjerm.
+1. Før oppdatering: Innstillinger > Eksporter JSON i den gamle appen.
+2. Pakk ut ZIP. Last opp index.html og sw.js (eventuelt også app.js, style.css, manifest.webmanifest, ikoner) til https://github.com/dharboh-ux/Food-heaven/upload/main. Ikke last opp SQL eller denne veiledningen; de er ikke nødvendige på GitHub. Commit changes.
+3. I Supabase: åpne det samme prosjektet som Athlete OS, eller et eget prosjekt. Åpne SQL Editor > New query. Kopier hele food-heaven-cloud-setup.sql inn og trykk Run. Dette oppretter en separat tabell med RLS.
+4. Authentication > URL Configuration > Redirect URLs: legg til https://dharboh-ux.github.io/Food-heaven/ . Behold Athlete OS sine eksisterende adresser og Site URL.
+5. Hent Project URL og publishable key (eventuelt gammel anon public key) fra prosjektets Connect-dialog eller API Keys. IKKE secret/service_role.
+6. Åpne https://dharboh-ux.github.io/Food-heaven/index.html?v=40 og trykk Konto. Lim inn URL og offentlig nøkkel, lagre. Du må legge inn oppsettet på hver ny enhet. Bruk samme e-post/passord som Athlete OS hvis samme Supabase-prosjekt; ellers opprett konto. Ved e-postbekreftelse, gå tilbake til samme hjemskjermapp/nettleser.
+7. Ved ny kokebok i skyen får du spørsmål om å kopiere lokale data. Ved eksisterende skybok kan du velge Kopier lokale oppskrifter til kontoen. Original gjestekokebok beholdes. Ikke bruk lokal modus på en delt enhet hvis andre ikke skal se gjestedataene.
+8. Konto > Synkroniser nå. Test på en annen enhet etter oppsett. Konflikter løses eksplisitt; eksporter sikkerhetskopi før du velger versjon.
 
-GRUNNFUNKSJONER
-Kokebok, mapper, søk, oppskriftsredigering, verksted, automatisk lokal lagring og eksport/import av JSON fungerer uten AI. Etter første fullstendige nettilgang kan appskallet brukes offline. Oppskrifter og prosjekter lagres bare i nettleseren på denne enheten. Ikke slett nettstedsdata uten sikkerhetskopi. Ingen synkronisering mellom enheter i denne versjonen. Bilder brukes som importkilde og lagres ikke i oppskriftsbiblioteket. Nettsidelenker lagres som kilde, men nettsider hentes ikke automatisk.
-
-AI UTEN SERVER (MANUELT)
-Velg Legg til > Kopier ChatGPT-forespørsel. Åpne ChatGPT, lim inn forespørselen og legg ved oppskriftsbildene der. Kopier JSON-svaret tilbake til Lim inn AI-resultat. Kontroller og lagre. AI-brainstorming kan også gjøres ved å kopiere forespørselen og lime inn svaret i idénotatene.
-
-AUTOMATISK AI (ENGANGSOPPSETT)
-GitHub Pages kan ikke oppbevare hemmelige API-nøkler. En separat server er nødvendig. Eksempelet backend/worker.js er laget for Cloudflare Workers.
-1. Opprett en konto på Cloudflare og en Worker i Workers & Pages. Åpne kodeeditoren, erstatt eksempelkoden med hele backend/worker.js, og deploy.
-2. Sett hemmelighetene OPENAI_API_KEY (din OpenAI API-nøkkel fra platform.openai.com) og MISE_TOKEN (en egen lang, tilfeldig privat tilgangskode). Sett vanlig variabel ALLOWED_ORIGIN til opprinnelsen til GitHub Pages, f.eks. https://brukernavn.github.io (uten /mise/ eller skråstrek på slutten). Valgfritt OPENAI_MODEL; standard gpt-4.1-mini. Modellen må støtte bildeinput og strukturerte svar.
-3. Deploy endringene. I appens innstillinger, skriv inn Workerens HTTPS-adresse og MISE_TOKEN (ikke OpenAI-nøkkelen). Lagre.
-4. Test med et bilde. AI leser det og foreslår mappe. Kontroller mengder, temperaturer og mangler før lagring.
-API-bruk kan koste penger uavhengig av ChatGPT-abonnementet. Sett bruksgrenser/varsler der det er tilgjengelig. Ikke del tilgangskoden. Worker har opprinnelsessjekk, tilgangskode og størrelsesgrense, men ikke full rate limiting eller flerbrukerautentisering. For personlig bruk, ikke en offentlig AI-tjeneste. Bilder og tekst som du sender til AI behandles av den eksterne tjenesten. Ingen live API-test er gjort uten dine nøkler. 
-Dokumentasjon: https://developers.openai.com/api/docs/guides/images-vision og https://developers.openai.com/api/docs/guides/structured-outputs
+Google/Apple krever at leverandørene er aktivert i Supabase. Telefon krever SMS-leverandør og kan koste penger. E-post/passord og gratisnivået i Supabase er tilstrekkelig for oppsettet innenfor kvoter. Ingen AI-API. Bilder lagres som del av JSON-data, så store kokebøker kan nå nettleserens lokale kvote eller tjenestens forespørsels-/lagringsgrenser. Ta jevnlige sikkerhetskopier. Utlogging skjuler kontodata fra gjestemodus, men kontokopien ligger på enheten for neste innlogging; dette er ikke kryptert lokallagring. Skyoppsettet er ikke testet mot ditt aktive Supabase-prosjekt.
